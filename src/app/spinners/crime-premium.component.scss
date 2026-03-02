@@ -1,0 +1,942 @@
+// Premium Crime Review Spinners - Sky Blue Theme
+.premium-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    #0a1628 0%, 
+    #0d2137 30%, 
+    #0e2a47 60%, 
+    #0f3460 100%
+  );
+  padding: 2.5rem;
+  position: relative;
+  overflow-x: hidden;
+  
+  // Sky blue accent overlay
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(ellipse at 30% 20%, rgba(135, 206, 235, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(70, 130, 180, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+// Header
+.header-section {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+  
+  .logo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #87CEEB, #4682B4);
+    color: #0a1628;
+    padding: 0.6rem 1.8rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 1.2rem;
+    box-shadow: 
+      0 5px 25px rgba(135, 206, 235, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  
+  h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(180deg, #ffffff 0%, #87CEEB 50%, #4682B4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 50px rgba(135, 206, 235, 0.3);
+  }
+  
+  p {
+    font-size: 1.1rem;
+    color: #6b8caa;
+  }
+}
+
+// Spinners Showcase Grid
+.spinners-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+// Premium Card
+.premium-card {
+  background: linear-gradient(145deg, 
+    rgba(20, 40, 60, 0.9), 
+    rgba(15, 30, 50, 0.95)
+  );
+  border-radius: 20px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(135, 206, 235, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  
+  // Sky blue glow on hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #87CEEB, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(135, 206, 235, 0.3);
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(135, 206, 235, 0.15),
+      inset 0 0 30px rgba(135, 206, 235, 0.05);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+  
+  &.active {
+    border-color: #87CEEB;
+    background: linear-gradient(145deg, 
+      rgba(25, 50, 75, 0.95), 
+      rgba(20, 40, 60, 0.98)
+    );
+    box-shadow: 
+      0 0 50px rgba(135, 206, 235, 0.3),
+      inset 0 0 40px rgba(135, 206, 235, 0.1);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, #87CEEB, #4682B4, #87CEEB, transparent);
+      opacity: 1;
+    }
+  }
+}
+
+// Large Spinner Wrapper
+.spinner-wrapper-large {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-label {
+  text-align: center;
+  
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e8f4fc;
+    margin-bottom: 0.3rem;
+  }
+  
+  span {
+    font-size: 0.85rem;
+    color: #6b8caa;
+  }
+}
+
+// ==================== SPINNER ANIMATIONS ====================
+
+// 1. Fingerprint Pro
+.fingerprint-pro {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  
+  .print-ring {
+    position: absolute;
+    border: 3px solid #87CEEB;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: fingerprint-ring 2s ease-in-out infinite;
+    
+    &:nth-child(1) {
+      width: 40px; height: 40px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 0s;
+    }
+    &:nth-child(2) {
+      width: 70px; height: 70px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 0.3s;
+    }
+    &:nth-child(3) {
+      width: 100px; height: 100px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 0.6s;
+    }
+  }
+  
+  .print-core {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #87CEEB, #4682B4);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #87CEEB;
+  }
+  
+  .scan-beam {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #87CEEB, #fff, #87CEEB, transparent);
+    animation: scan-beam 1.5s linear infinite;
+  }
+}
+
+@keyframes fingerprint-ring {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes scan-beam {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+// 2. Evidence Scanner
+.evidence-scanner {
+  width: 120px;
+  height: 100px;
+  position: relative;
+  
+  .scanner-frame {
+    width: 100%;
+    height: 80px;
+    border: 4px solid #4682B4;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(70, 130, 180, 0.1);
+    
+    .scan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px;
+      height: 100%;
+      
+      span {
+        background: linear-gradient(135deg, #87CEEB, #4682B4);
+        border-radius: 4px;
+        animation: grid-pulse 1s ease-in-out infinite;
+        
+        &:nth-child(1) { animation-delay: 0s; }
+        &:nth-child(2) { animation-delay: 0.1s; }
+        &:nth-child(3) { animation-delay: 0.2s; }
+        &:nth-child(4) { animation-delay: 0.15s; }
+        &:nth-child(5) { animation-delay: 0.25s; }
+        &:nth-child(6) { animation-delay: 0.35s; }
+        &:nth-child(7) { animation-delay: 0.2s; }
+        &:nth-child(8) { animation-delay: 0.3s; }
+        &:nth-child(9) { animation-delay: 0.4s; }
+      }
+    }
+  }
+  
+  .scanner-beam {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, #87CEEB, #fff, #87CEEB, transparent);
+    animation: scanner-beam 1.5s linear infinite;
+  }
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scanner-beam {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(80px); }
+}
+
+// 3. Case Loader
+.case-loader {
+  width: 120px;
+  height: 100px;
+  position: relative;
+  
+  .file-folder {
+    position: relative;
+    
+    .tab {
+      width: 50px;
+      height: 15px;
+      background: linear-gradient(135deg, #87CEEB, #4682B4);
+      border-radius: 5px 5px 0 0;
+      margin: 0 auto;
+    }
+    
+    .papers {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 5px;
+      
+      span {
+        width: 35px;
+        height: 45px;
+        background: linear-gradient(180deg, #fff, #e8f4fc);
+        border-radius: 3px;
+        animation: paper-flip 1s ease-in-out infinite;
+        
+        &:nth-child(1) { animation-delay: 0s; }
+        &:nth-child(2) { animation-delay: 0.2s; }
+        &:nth-child(3) { animation-delay: 0.4s; }
+      }
+    }
+  }
+  
+  .loading-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    
+    span {
+      width: 10px;
+      height: 10px;
+      background: #87CEEB;
+      border-radius: 50%;
+      animation: dot-bounce 0.6s ease-in-out infinite;
+      
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: 0.15s; }
+      &:nth-child(3) { animation-delay: 0.3s; }
+    }
+  }
+}
+
+@keyframes paper-flip {
+  0%, 100% { transform: perspective(200px) rotateY(0deg); }
+  50% { transform: perspective(200px) rotateY(180deg); }
+}
+
+@keyframes dot-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+// 4. Suspect Radar
+.suspect-radar {
+  width: 130px;
+  height: 130px;
+  position: relative;
+  
+  .radar-circle {
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba(135, 206, 235, 0.3);
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    
+    .sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(90deg, #87CEEB, transparent);
+      transform-origin: left center;
+      animation: sweep 2s linear infinite;
+    }
+    
+    .blip {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ff6b6b;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #ff6b6b;
+      
+      &.blip-1 {
+        top: 30%;
+        left: 60%;
+        animation: blip-fade 1.5s infinite;
+      }
+      &.blip-2 {
+        top: 60%;
+        left: 35%;
+        animation: blip-fade 2s infinite;
+        animation-delay: 0.5s;
+      }
+    }
+  }
+  
+  .radar-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    span {
+      position: absolute;
+      border: 2px solid rgba(135, 206, 235, 0.2);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: radar-ring 2s ease-out infinite;
+      
+      &:nth-child(1) { width: 40px; height: 40px; animation-delay: 0s; }
+      &:nth-child(2) { width: 80px; height: 80px; animation-delay: 0.5s; }
+      &:nth-child(3) { width: 120px; height: 120px; animation-delay: 1s; }
+    }
+  }
+}
+
+@keyframes sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes blip-fade {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes radar-ring {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+// 5. Magnifier Pro
+.magnifier-pro {
+  width: 100px;
+  height: 120px;
+  position: relative;
+  
+  .lens {
+    width: 80px;
+    height: 80px;
+    border: 6px solid #4682B4;
+    border-radius: 50%;
+    position: relative;
+    background: rgba(135, 206, 235, 0.1);
+    animation: lens-glow 2s infinite;
+    
+    .lens-shine {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.6), transparent);
+      border-radius: 50%;
+    }
+    
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+    }
+  }
+  
+  .handle {
+    position: absolute;
+    bottom: 0;
+    right: 5px;
+    width: 15px;
+    height: 45px;
+    background: linear-gradient(180deg, #4682B4, #2c5f7c);
+    border-radius: 0 0 8px 8px;
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes lens-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(135, 206, 235, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(135, 206, 235, 0.6); }
+}
+
+// 6. Warrant Seal
+.warrant-seal {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  
+  .seal-outer {
+    width: 100%;
+    height: 100%;
+    border: 5px solid #c0392b;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: seal-pulse 1.5s infinite;
+    
+    .seal-inner {
+      width: 70%;
+      height: 70%;
+      border: 3px solid #e74c3c;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      
+      .star {
+        font-size: 2rem;
+        color: #e74c3c;
+        animation: star-spin 3s linear infinite;
+      }
+      
+      .text {
+        font-size: 0.6rem;
+        color: #e74c3c;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+    }
+  }
+  
+  .stamp-anim {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 8px;
+    background: #c0392b;
+    border-radius: 4px;
+    opacity: 0.5;
+  }
+}
+
+@keyframes seal-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes star-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// 7. Court Scale
+.court-scale {
+  width: 140px;
+  height: 100px;
+  
+  .scale-beam {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 15px;
+    animation: scale-tilt 3s ease-in-out infinite;
+    
+    .pan {
+      width: 45px;
+      height: 25px;
+      border: 4px solid #feca57;
+      border-top: none;
+      border-radius: 0 0 25px 25px;
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 20px;
+        background: #feca57;
+      }
+      
+      .weight {
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 15px;
+        background: linear-gradient(180deg, #feca57, #f39c12);
+        border-radius: 3px;
+      }
+    }
+    
+    .center-pin {
+      width: 10px;
+      height: 10px;
+      background: #feca57;
+      border-radius: 50%;
+      margin-top: -5px;
+    }
+  }
+  
+  .scale-stand {
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(180deg, #feca57, #f39c12);
+    margin: 10px auto 0;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes scale-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+// 8. DNA Helix Pro
+.dna-helix-pro {
+  width: 80px;
+  height: 120px;
+  position: relative;
+  
+  .helix-strand {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    position: absolute;
+    
+    &.reverse {
+      animation: dna-reverse 2s linear infinite;
+    }
+    
+    span {
+      width: 10px;
+      height: 100%;
+      background: linear-gradient(180deg, #87CEEB, #4682B4, #87CEEB);
+      border-radius: 5px;
+      animation: dna-wave 1s ease-in-out infinite;
+      
+      &:nth-child(1), &:nth-child(5) { animation-delay: 0s; }
+      &:nth-child(2), &:nth-child(6) { animation-delay: 0.2s; }
+      &:nth-child(3), &:nth-child(7) { animation-delay: 0.4s; }
+      &:nth-child(4), &:nth-child(8) { animation-delay: 0.6s; }
+    }
+  }
+}
+
+@keyframes dna-wave {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.5; }
+  50% { transform: translateY(-10px) scaleY(0.7); opacity: 1; }
+}
+
+@keyframes dna-reverse {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+// 9. CCTV Pro
+.cctv-pro {
+  width: 120px;
+  height: 100px;
+  position: relative;
+  
+  .camera-body {
+    width: 90px;
+    height: 55px;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-radius: 10px;
+    margin: 0 auto;
+    position: relative;
+    
+    .lens-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, #74b9ff, #0984e3);
+      border-radius: 50%;
+      border: 4px solid #2c3e50;
+      animation: lens-pulse 1s infinite;
+    }
+    
+    .rec-indicator {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      background: #e74c3c;
+      border-radius: 50%;
+      animation: rec-blink 1s infinite;
+    }
+  }
+  
+  .monitor {
+    margin-top: 15px;
+    
+    .screen {
+      width: 80px;
+      height: 30px;
+      background: #1a1a2e;
+      border: 2px solid #4682B4;
+      border-radius: 5px;
+      margin: 0 auto;
+      position: relative;
+      
+      .recording-dot {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        width: 6px;
+        height: 6px;
+        background: #e74c3c;
+        border-radius: 50%;
+        animation: rec-blink 1s infinite;
+      }
+    }
+  }
+}
+
+@keyframes lens-pulse {
+  0%, 100% { box-shadow: 0 0 10px #74b9ff; }
+  50% { box-shadow: 0 0 25px #74b9ff; }
+}
+
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+// 10. Interrogation Pro
+.interrogation-pro {
+  width: 100px;
+  height: 80px;
+  position: relative;
+  
+  .question-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    
+    span {
+      width: 15px;
+      height: 15px;
+      background: #87CEEB;
+      border-radius: 50%;
+      animation: question-bounce 0.6s ease-in-out infinite;
+      
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.4s; }
+    }
+  }
+  
+  .typing-cursor {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: rgba(135, 206, 235, 0.2);
+    border: 2px solid #87CEEB;
+    border-radius: 5px;
+    animation: cursor-blink 0.8s infinite;
+  }
+}
+
+@keyframes question-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+// 11. Evidence Chain
+.evidence-chain {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  
+  .chain-link {
+    width: 25px;
+    height: 25px;
+    border: 4px solid #87CEEB;
+    border-radius: 50%;
+    animation: chain-link 1.5s ease-in-out infinite;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+    &:nth-child(4) { animation-delay: 0.6s; }
+  }
+}
+
+@keyframes chain-link {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+// 12. Gavel Pro
+.gavel-pro {
+  width: 140px;
+  height: 80px;
+  position: relative;
+  
+  .gavel-head {
+    width: 60px;
+    height: 35px;
+    background: linear-gradient(180deg, #8B4513, #654321);
+    border-radius: 8px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: gavel-strike 1s ease-in-out infinite;
+    
+    .strike-face {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(180deg, #D4A574, #8B4513);
+      border-radius: 0 0 8px 8px;
+    }
+  }
+  
+  .gavel-handle {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 50px;
+    background: linear-gradient(90deg, #654321, #8B4513, #654321);
+    border-radius: 5px;
+  }
+  
+  .sound-block {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 15px;
+    background: #654321;
+    border-radius: 3px;
+    opacity: 0.5;
+  }
+}
+
+@keyframes gavel-strike {
+  0%, 100% { transform: translateX(-50%) rotate(-20deg); }
+  50% { transform: translateX(-50%) rotate(20deg); }
+}
+
+// ==================== DEMO SECTION ====================
+.demo-section {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  
+  h2 {
+    font-size: 1.5rem;
+    color: #e8f4fc;
+    margin-bottom: 1rem;
+  }
+}
+
+.demo-panel {
+  background: rgba(20, 40, 60, 0.8);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(135, 206, 235, 0.2);
+}
+
+.fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 22, 40, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.demo-button {
+  margin-top: 1.5rem;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #87CEEB, #4682B4);
+  color: #0a1628;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(135, 206, 235, 0.4);
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(135, 206, 235, 0.6);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .header-section h1 {
+    font-size: 2rem;
+  }
+  
+  .spinners-showcase {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  
+  .spinner-wrapper-large {
+    width: 100px;
+    height: 100px;
+  }
+}

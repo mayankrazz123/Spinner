@@ -1,0 +1,333 @@
+<div class="crime-container">
+  <div class="header">
+    <div class="badge">🔍 CRIME REVIEW SYSTEM</div>
+    <h1>Investigation Loading Spinners</h1>
+    <p>Professional crime-themed animations for your review system</p>
+  </div>
+
+  <div class="spinners-grid">
+    <!-- 1. Fingerprint Scanner -->
+    <div class="crime-card" [class.active]="activeSpinner === 1" (click)="selectSpinner(1)">
+      <div class="spinner-area">
+        <div class="fingerprint-scanner">
+          <div class="fingerprint">
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">🖐️</span>
+        <h3>Fingerprint Scanner</h3>
+        <p>Scanning evidence</p>
+      </div>
+    </div>
+
+    <!-- 2. Search Radar -->
+    <div class="crime-card" [class.active]="activeSpinner === 2" (click)="selectSpinner(2)">
+      <div class="spinner-area">
+        <div class="radar-scanner">
+          <div class="radar"></div>
+          <div class="radar"></div>
+          <div class="radar"></div>
+          <div class="blip"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">📡</span>
+        <h3>Search Radar</h3>
+        <p>Radar detection</p>
+      </div>
+    </div>
+
+    <!-- 3. Evidence Box -->
+    <div class="crime-card" [class.active]="activeSpinner === 3" (click)="selectSpinner(3)">
+      <div class="spinner-area">
+        <div class="evidence-box">
+          <div class="box">
+            <div class="lid"></div>
+            <div class="content">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">📦</span>
+        <h3>Evidence Box</h3>
+        <p>Collecting evidence</p>
+      </div>
+    </div>
+
+    <!-- 4. Police Siren -->
+    <div class="crime-card" [class.active]="activeSpinner === 4" (click)="selectSpinner(4)">
+      <div class="spinner-area">
+        <div class="police-siren">
+          <div class="light red"></div>
+          <div class="light blue"></div>
+          <div class="light red2"></div>
+          <div class="light blue2"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">🚨</span>
+        <h3>Police Siren</h3>
+        <p>Alert active</p>
+      </div>
+    </div>
+
+    <!-- 5. Magnifying Glass -->
+    <div class="crime-card" [class.active]="activeSpinner === 5" (click)="selectSpinner(5)">
+      <div class="spinner-area">
+        <div class="magnifying-glass">
+          <div class="glass">
+            <div class="shine"></div>
+          </div>
+          <div class="handle"></div>
+          <div class="search-area">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">🔍</span>
+        <h3>Magnifying Glass</h3>
+        <p>Investigating</p>
+      </div>
+    </div>
+
+    <!-- 6. Justice Scale -->
+    <div class="crime-card" [class.active]="activeSpinner === 6" (click)="selectSpinner(6)">
+      <div class="spinner-area">
+        <div class="justice-scale">
+          <div class="beam">
+            <div class="pan left"></div>
+            <div class="pan right"></div>
+          </div>
+          <div class="base"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">⚖️</span>
+        <h3>Justice Scale</h3>
+        <p>Weighing evidence</p>
+      </div>
+    </div>
+
+    <!-- 7. File Search -->
+    <div class="crime-card" [class.active]="activeSpinner === 7" (click)="selectSpinner(7)">
+      <div class="spinner-area">
+        <div class="file-search">
+          <div class="folder">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="magnifier"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">📁</span>
+        <h3>File Search</h3>
+        <p>Searching records</p>
+      </div>
+    </div>
+
+    <!-- 8. DNA Test -->
+    <div class="crime-card" [class.active]="activeSpinner === 8" (click)="selectSpinner(8)">
+      <div class="spinner-area">
+        <div class="dna-test">
+          <div class="helix">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">🧬</span>
+        <h3>DNA Analysis</h3>
+        <p>Processing DNA</p>
+      </div>
+    </div>
+
+    <!-- 9. CCTV Camera -->
+    <div class="crime-card" [class.active]="activeSpinner === 9" (click)="selectSpinner(9)">
+      <div class="spinner-area">
+        <div class="cctv-camera">
+          <div class="camera">
+            <div class="lens"></div>
+            <div class="recording"></div>
+          </div>
+          <div class="scanlines"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">📹</span>
+        <h3>CCTV Surveillance</h3>
+        <p>Live monitoring</p>
+      </div>
+    </div>
+
+    <!-- 10. Timeline -->
+    <div class="crime-card" [class.active]="activeSpinner === 10" (click)="selectSpinner(10)">
+      <div class="spinner-area">
+        <div class="timeline-loader">
+          <div class="line">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="marker"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">📅</span>
+        <h3>Timeline Analysis</h3>
+        <p>Processing events</p>
+      </div>
+    </div>
+
+    <!-- 11. Interrogation -->
+    <div class="crime-card" [class.active]="activeSpinner === 11" (click)="selectSpinner(11)">
+      <div class="spinner-area">
+        <div class="interrogation-loader">
+          <div class="dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="speech-bubble"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">💬</span>
+        <h3>Interrogation</h3>
+        <p>In progress</p>
+      </div>
+    </div>
+
+    <!-- 12. Crime Scene -->
+    <div class="crime-card" [class.active]="activeSpinner === 12" (click)="selectSpinner(12)">
+      <div class="spinner-area">
+        <div class="crime-scene-tape">
+          <div class="tape">
+            <span>CRIME SCENE</span>
+            <span>DO NOT CROSS</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="icon">🚧</span>
+        <h3>Crime Scene</h3>
+        <p>Secured area</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Demo -->
+  <div class="demo-section">
+    <h2>🎬 Full Screen Investigation</h2>
+    <div class="demo-box">
+      <div class="fullscreen-bg" *ngIf="showFullScreen">
+        
+        <!-- Fingerprint Full -->
+        <div class="fingerprint-scanner" *ngIf="activeSpinner === 1">
+          <div class="fingerprint">
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+            <div class="ridge"></div>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+
+        <!-- Radar Full -->
+        <div class="radar-scanner" *ngIf="activeSpinner === 2">
+          <div class="radar"></div>
+          <div class="radar"></div>
+          <div class="radar"></div>
+          <div class="blip"></div>
+        </div>
+
+        <!-- Evidence Box Full -->
+        <div class="evidence-box" *ngIf="activeSpinner === 3">
+          <div class="box">
+            <div class="lid"></div>
+            <div class="content">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Police Siren Full -->
+        <div class="police-siren" *ngIf="activeSpinner === 4">
+          <div class="light red"></div>
+          <div class="light blue"></div>
+        </div>
+
+        <!-- Magnifying Glass Full -->
+        <div class="magnifying-glass" *ngIf="activeSpinner === 5">
+          <div class="glass"><div class="shine"></div></div>
+          <div class="handle"></div>
+        </div>
+
+        <!-- Justice Scale Full -->
+        <div class="justice-scale" *ngIf="activeSpinner === 6">
+          <div class="beam">
+            <div class="pan left"></div>
+            <div class="pan right"></div>
+          </div>
+          <div class="base"></div>
+        </div>
+
+        <!-- File Search Full -->
+        <div class="file-search" *ngIf="activeSpinner === 7">
+          <div class="folder"><span></span><span></span><span></span></div>
+          <div class="magnifier"></div>
+        </div>
+
+        <!-- DNA Test Full -->
+        <div class="dna-test" *ngIf="activeSpinner === 8">
+          <div class="helix">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- CCTV Full -->
+        <div class="cctv-camera" *ngIf="activeSpinner === 9">
+          <div class="camera">
+            <div class="lens"></div>
+            <div class="recording"></div>
+          </div>
+          <div class="scanlines"></div>
+        </div>
+
+        <!-- Timeline Full -->
+        <div class="timeline-loader" *ngIf="activeSpinner === 10">
+          <div class="line">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="marker"></div>
+        </div>
+
+        <!-- Interrogation Full -->
+        <div class="interrogation-loader" *ngIf="activeSpinner === 11">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="speech-bubble"></div>
+        </div>
+
+        <!-- Crime Scene Full -->
+        <div class="crime-scene-tape" *ngIf="activeSpinner === 12">
+          <div class="tape">
+            <span>CRIME SCENE</span>
+            <span>DO NOT CROSS</span>
+          </div>
+        </div>
+
+      </div>
+      <button class="demo-btn" (click)="toggleFullScreen()">
+        {{ showFullScreen ? '⏳ Processing Evidence...' : '▶ Launch Investigation' }}
+      </button>
+    </div>
+  </div>
+</div>

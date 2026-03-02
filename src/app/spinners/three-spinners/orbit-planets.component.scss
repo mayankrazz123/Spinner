@@ -1,0 +1,154 @@
+// Orbit Planets Spinner Styles
+.orbit-spinner-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  h2 {
+    color: #fff;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+  }
+}
+
+.orbit-spinner {
+  position: relative;
+  width: 100px;
+  height: 100px;
+
+  .sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, #feca57, #ff9f43);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #feca57;
+    z-index: 10;
+  }
+
+  .orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    .planet {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+  }
+
+  .orbit1 {
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+    animation: orbit-rotate 2s linear infinite;
+
+    .planet {
+      background: #ff6b6b;
+      box-shadow: 0 0 10px #ff6b6b;
+    }
+  }
+
+  .orbit2 {
+    width: 80px;
+    height: 80px;
+    margin: -40px;
+    animation: orbit-rotate 3s linear infinite reverse;
+
+    .planet {
+      background: #48dbfb;
+      box-shadow: 0 0 10px #48dbfb;
+    }
+  }
+
+  .orbit3 {
+    width: 100px;
+    height: 100px;
+    margin: -50px;
+    animation: orbit-rotate 4s linear infinite;
+
+    .planet {
+      background: #1dd1a1;
+      box-shadow: 0 0 10px #1dd1a1;
+    }
+  }
+
+  &.orbit-spinner-large {
+    width: 200px;
+    height: 200px;
+    transform: scale(1.5);
+
+    .sun {
+      width: 40px;
+      height: 40px;
+    }
+
+    .orbit1 {
+      width: 100px;
+      height: 100px;
+      margin: -50px;
+    }
+
+    .orbit2 {
+      width: 140px;
+      height: 140px;
+      margin: -70px;
+    }
+
+    .orbit3 {
+      width: 180px;
+      height: 180px;
+      margin: -90px;
+    }
+  }
+}
+
+@keyframes orbit-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.toggle-btn {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+  }
+}

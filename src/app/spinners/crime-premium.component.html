@@ -1,0 +1,314 @@
+<div class="premium-container">
+  <div class="header-section">
+    <div class="logo-badge">🔍 CRIME REVIEW SYSTEM</div>
+    <h1>Investigation Loading</h1>
+    <p>Premium animated spinners for your crime review application</p>
+  </div>
+
+  <div class="spinners-showcase">
+    <!-- 1. Fingerprint Scan -->
+    <div class="premium-card" [class.active]="activeSpinner === 1" (click)="selectSpinner(1)">
+      <div class="spinner-wrapper-large">
+        <div class="fingerprint-pro">
+          <div class="print-ring"></div>
+          <div class="print-ring"></div>
+          <div class="print-ring"></div>
+          <div class="print-core"></div>
+          <div class="scan-beam"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Fingerprint Scan</h3>
+        <span>Biometric verification</span>
+      </div>
+    </div>
+
+    <!-- 2. Evidence Scanner -->
+    <div class="premium-card" [class.active]="activeSpinner === 2" (click)="selectSpinner(2)">
+      <div class="spinner-wrapper-large">
+        <div class="evidence-scanner">
+          <div class="scanner-frame">
+            <div class="scan-grid">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="scanner-beam"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Evidence Scanner</h3>
+        <span>Scanning DNA evidence</span>
+      </div>
+    </div>
+
+    <!-- 3. Case File Loader -->
+    <div class="premium-card" [class.active]="activeSpinner === 3" (click)="selectSpinner(3)">
+      <div class="spinner-wrapper-large">
+        <div class="case-loader">
+          <div class="file-folder">
+            <div class="tab"></div>
+            <div class="papers">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="loading-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Case File Loader</h3>
+        <span>Retrieving case files</span>
+      </div>
+    </div>
+
+    <!-- 4. Suspect Search -->
+    <div class="premium-card" [class.active]="activeSpinner === 4" (click)="selectSpinner(4)">
+      <div class="spinner-wrapper-large">
+        <div class="suspect-radar">
+          <div class="radar-circle">
+            <div class="sweep"></div>
+            <div class="blip blip-1"></div>
+            <div class="blip blip-2"></div>
+          </div>
+          <div class="radar-rings">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Suspect Search</h3>
+        <span>Database search</span>
+      </div>
+    </div>
+
+    <!-- 5. Investigation -->
+    <div class="premium-card" [class.active]="activeSpinner === 5" (click)="selectSpinner(5)">
+      <div class="spinner-wrapper-large">
+        <div class="magnifier-pro">
+          <div class="lens">
+            <div class="lens-shine"></div>
+            <div class="search-icon">🔍</div>
+          </div>
+          <div class="handle"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Investigation</h3>
+        <span>Deep investigation</span>
+      </div>
+    </div>
+
+    <!-- 6. Arrest Warrant -->
+    <div class="premium-card" [class.active]="activeSpinner === 6" (click)="selectSpinner(6)">
+      <div class="spinner-wrapper-large">
+        <div class="warrant-seal">
+          <div class="seal-outer">
+            <div class="seal-inner">
+              <span class="star">★</span>
+              <span class="text">WARRANT</span>
+            </div>
+          </div>
+          <div class="stamp-anim"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Arrest Warrant</h3>
+        <span>Processing warrant</span>
+      </div>
+    </div>
+
+    <!-- 7. Court Trial -->
+    <div class="premium-card" [class.active]="activeSpinner === 7" (click)="selectSpinner(7)">
+      <div class="spinner-wrapper-large">
+        <div class="court-scale">
+          <div class="scale-beam">
+            <div class="pan left-pan">
+              <span class="weight"></span>
+            </div>
+            <div class="center-pin"></div>
+            <div class="pan right-pan">
+              <span class="weight"></span>
+            </div>
+          </div>
+          <div class="scale-stand"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Court Trial</h3>
+        <span>Trial in progress</span>
+      </div>
+    </div>
+
+    <!-- 8. Crime Lab -->
+    <div class="premium-card" [class.active]="activeSpinner === 8" (click)="selectSpinner(8)">
+      <div class="spinner-wrapper-large">
+        <div class="dna-helix-pro">
+          <div class="helix-strand">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="helix-strand reverse">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Crime Lab</h3>
+        <span>Lab analysis</span>
+      </div>
+    </div>
+
+    <!-- 9. Surveillance -->
+    <div class="premium-card" [class.active]="activeSpinner === 9" (click)="selectSpinner(9)">
+      <div class="spinner-wrapper-large">
+        <div class="cctv-pro">
+          <div class="camera-body">
+            <div class="lens-ring"></div>
+            <div class="rec-indicator"></div>
+          </div>
+          <div class="monitor">
+            <div class="screen">
+              <div class="recording-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Surveillance</h3>
+        <span>Live monitoring</span>
+      </div>
+    </div>
+
+    <!-- 10. Interrogation -->
+    <div class="premium-card" [class.active]="activeSpinner === 10" (click)="selectSpinner(10)">
+      <div class="spinner-wrapper-large">
+        <div class="interrogation-pro">
+          <div class="question-box">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="typing-cursor"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Interrogation</h3>
+        <span>Subject questioning</span>
+      </div>
+    </div>
+
+    <!-- 11. Evidence Chain -->
+    <div class="premium-card" [class.active]="activeSpinner === 11" (click)="selectSpinner(11)">
+      <div class="spinner-wrapper-large">
+        <div class="evidence-chain">
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Evidence Chain</h3>
+        <span>Chain of custody</span>
+      </div>
+    </div>
+
+    <!-- 12. Justice Delivery -->
+    <div class="premium-card" [class.active]="activeSpinner === 12" (click)="selectSpinner(12)">
+      <div class="spinner-wrapper-large">
+        <div class="gavel-pro">
+          <div class="gavel-head">
+            <div class="strike-face"></div>
+          </div>
+          <div class="gavel-handle"></div>
+          <div class="sound-block"></div>
+        </div>
+      </div>
+      <div class="card-label">
+        <h3>Justice Delivery</h3>
+        <span>Final verdict</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Demo -->
+  <div class="demo-section">
+    <h2>Full Screen Preview</h2>
+    <div class="demo-panel">
+      <div class="fullscreen-overlay" *ngIf="showFullScreen">
+        
+        <div class="fingerprint-pro" *ngIf="activeSpinner === 1">
+          <div class="print-ring"></div>
+          <div class="print-ring"></div>
+          <div class="print-ring"></div>
+          <div class="print-core"></div>
+          <div class="scan-beam"></div>
+        </div>
+
+        <div class="evidence-scanner" *ngIf="activeSpinner === 2">
+          <div class="scanner-frame"><div class="scan-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <div class="scanner-beam"></div>
+        </div>
+
+        <div class="case-loader" *ngIf="activeSpinner === 3">
+          <div class="file-folder"><div class="tab"></div><div class="papers"><span></span><span></span><span></span></div></div>
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="suspect-radar" *ngIf="activeSpinner === 4">
+          <div class="radar-circle"><div class="sweep"></div><div class="blip blip-1"></div><div class="blip blip-2"></div></div>
+          <div class="radar-rings"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="magnifier-pro" *ngIf="activeSpinner === 5">
+          <div class="lens"><div class="lens-shine"></div><div class="search-icon">🔍</div></div>
+          <div class="handle"></div>
+        </div>
+
+        <div class="warrant-seal" *ngIf="activeSpinner === 6">
+          <div class="seal-outer"><div class="seal-inner"><span class="star">★</span><span class="text">WARRANT</span></div></div>
+          <div class="stamp-anim"></div>
+        </div>
+
+        <div class="court-scale" *ngIf="activeSpinner === 7">
+          <div class="scale-beam"><div class="pan left-pan"><span class="weight"></span></div><div class="center-pin"></div><div class="pan right-pan"><span class="weight"></span></div></div>
+          <div class="scale-stand"></div>
+        </div>
+
+        <div class="dna-helix-pro" *ngIf="activeSpinner === 8">
+          <div class="helix-strand"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="helix-strand reverse"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="cctv-pro" *ngIf="activeSpinner === 9">
+          <div class="camera-body"><div class="lens-ring"></div><div class="rec-indicator"></div></div>
+          <div class="monitor"><div class="screen"><div class="recording-dot"></div></div></div>
+        </div>
+
+        <div class="interrogation-pro" *ngIf="activeSpinner === 10">
+          <div class="question-box"><span></span><span></span><span></span></div>
+          <div class="typing-cursor"></div>
+        </div>
+
+        <div class="evidence-chain" *ngIf="activeSpinner === 11">
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+          <div class="chain-link"></div>
+        </div>
+
+        <div class="gavel-pro" *ngIf="activeSpinner === 12">
+          <div class="gavel-head"><div class="strike-face"></div></div>
+          <div class="gavel-handle"></div>
+          <div class="sound-block"></div>
+        </div>
+
+      </div>
+      <button class="demo-button" (click)="toggleFullScreen()">
+        {{ showFullScreen ? '⏳ Processing...' : '▶ Show Full Screen' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,817 @@
+// Crime Theme Container
+.crime-container {
+  min-height: 100vh;
+  background: 
+    linear-gradient(180deg, rgba(20, 20, 35, 0.97) 0%, rgba(10, 10, 20, 0.98) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.01) 2px, rgba(255, 255, 255, 0.01) 4px);
+  padding: 2rem;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(72, 219, 251, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+  
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, #a8a8a8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+  }
+  
+  p {
+    font-size: 1rem;
+    color: #666;
+  }
+}
+
+// Grid
+.spinners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+// Crime Card
+.crime-card {
+  background: linear-gradient(145deg, rgba(35, 35, 50, 0.9), rgba(25, 25, 35, 0.9));
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #48dbfb, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(72, 219, 251, 0.3);
+    box-shadow: 
+      0 15px 35px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(72, 219, 251, 0.1);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+  
+  &.active {
+    border-color: #ff6b6b;
+    background: linear-gradient(145deg, rgba(45, 35, 45, 0.95), rgba(35, 25, 35, 0.95));
+    box-shadow: 
+      0 0 40px rgba(255, 107, 107, 0.2),
+      inset 0 0 30px rgba(255, 107, 107, 0.05);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+      opacity: 1;
+    }
+  }
+}
+
+.spinner-area {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-info {
+  text-align: center;
+  
+  .icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 0.25rem;
+  }
+  
+  p {
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0;
+  }
+}
+
+// ============ SPINNER ANIMATIONS ============
+
+// 1. Fingerprint Scanner
+.fingerprint-scanner {
+  width: 80px;
+  height: 100px;
+  position: relative;
+  
+  .fingerprint {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    
+    .ridge {
+      width: 60px;
+      height: 10px;
+      background: linear-gradient(90deg, transparent, #48dbfb, transparent);
+      border-radius: 10px;
+      opacity: 0.3;
+      animation: fingerprint-pulse 2s ease-in-out infinite;
+      
+      &:nth-child(1) { width: 30px; animation-delay: 0s; }
+      &:nth-child(2) { width: 45px; animation-delay: 0.1s; }
+      &:nth-child(3) { width: 60px; animation-delay: 0.2s; }
+      &:nth-child(4) { width: 45px; animation-delay: 0.3s; }
+      &:nth-child(5) { width: 30px; animation-delay: 0.4s; }
+    }
+  }
+  
+  .scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #48dbfb, #fff, #48dbfb, transparent);
+    animation: scan 1.5s linear infinite;
+  }
+}
+
+@keyframes fingerprint-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+// 2. Radar Scanner
+.radar-scanner {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  
+  .radar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(72, 219, 251, 0.3);
+    border-radius: 50%;
+    animation: radar-ping 2s ease-out infinite;
+    
+    &:nth-child(1) { width: 40px; height: 40px; animation-delay: 0s; }
+    &:nth-child(2) { width: 70px; height: 70px; animation-delay: 0.5s; }
+    &:nth-child(3) { width: 100px; height: 100px; animation-delay: 1s; }
+  }
+  
+  .blip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #ff6b6b;
+    animation: blip-blink 1s infinite;
+  }
+}
+
+@keyframes radar-ping {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes blip-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+// 3. Evidence Box
+.evidence-box {
+  width: 80px;
+  height: 80px;
+  
+  .box {
+    position: relative;
+    
+    .lid {
+      width: 80px;
+      height: 20px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 4px;
+      animation: lid-shake 0.5s ease-in-out infinite;
+    }
+    
+    .content {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 5px;
+      
+      span {
+        width: 15px;
+        height: 15px;
+        background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+        border-radius: 3px;
+        animation: evidence-bounce 0.6s ease-in-out infinite;
+        
+        &:nth-child(1) { animation-delay: 0s; }
+        &:nth-child(2) { animation-delay: 0.15s; }
+        &:nth-child(3) { animation-delay: 0.3s; }
+      }
+    }
+  }
+}
+
+@keyframes lid-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes evidence-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+// 4. Police Siren
+.police-siren {
+  display: flex;
+  gap: 8px;
+  
+  .light {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: siren-flash 0.4s infinite alternate;
+    
+    &.red {
+      background: radial-gradient(circle, #ff6b6b, #c0392b);
+      box-shadow: 0 0 30px rgba(255, 107, 107, 0.8);
+    }
+    
+    &.blue {
+      background: radial-gradient(circle, #48dbfb, #0984e3);
+      box-shadow: 0 0 30px rgba(72, 219, 251, 0.8);
+      animation-delay: 0.2s;
+    }
+  }
+}
+
+@keyframes siren-flash {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+// 5. Magnifying Glass
+.magnifying-glass {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  
+  .glass {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #a29bfe;
+    border-radius: 50%;
+    position: relative;
+    animation: glass-shine 2s infinite;
+    
+    .shine {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+    }
+  }
+  
+  .handle {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 8px;
+    height: 30px;
+    background: linear-gradient(180deg, #6366f1, #4a4a6a);
+    transform: rotate(45deg);
+    border-radius: 4px;
+  }
+  
+  .search-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 3px;
+    
+    span {
+      width: 4px;
+      height: 4px;
+      background: #48dbfb;
+      border-radius: 50%;
+      animation: search-dot 1s infinite;
+      
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.4s; }
+    }
+  }
+}
+
+@keyframes glass-shine {
+  0%, 100% { box-shadow: 0 0 10px rgba(162, 155, 254, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(162, 155, 254, 0.6); }
+}
+
+@keyframes search-dot {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+// 6. Justice Scale
+.justice-scale {
+  width: 100px;
+  height: 80px;
+  
+  .beam {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    animation: scale-tilt 2s ease-in-out infinite;
+    
+    .pan {
+      width: 35px;
+      height: 20px;
+      border: 3px solid #feca57;
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 15px;
+        background: #feca57;
+      }
+      
+      &.left { 
+        animation: pan-left 2s ease-in-out infinite;
+        background: linear-gradient(180deg, transparent, rgba(254, 202, 87, 0.2));
+      }
+      &.right { 
+        animation: pan-right 2s ease-in-out infinite;
+        background: linear-gradient(180deg, transparent, rgba(254, 202, 87, 0.2));
+      }
+    }
+  }
+  
+  .base {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(180deg, #feca57, #f39c12);
+    margin: 10px auto 0;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes scale-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pan-left {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pan-right {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+// 7. File Search
+.file-search {
+  width: 80px;
+  height: 70px;
+  position: relative;
+  
+  .folder {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+    span {
+      height: 8px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border-radius: 2px;
+      animation: file-reveal 1.5s ease-in-out infinite;
+      
+      &:nth-child(1) { width: 60px; }
+      &:nth-child(2) { width: 50px; animation-delay: 0.2s; }
+      &:nth-child(3) { width: 40px; animation-delay: 0.4s; }
+    }
+  }
+  
+  .magnifier {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 25px;
+    height: 25px;
+    border: 3px solid #48dbfb;
+    border-radius: 50%;
+    animation: magnifier-search 1s infinite;
+  }
+}
+
+@keyframes file-reveal {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes magnifier-search {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+// 8. DNA Test
+.dna-test {
+  width: 60px;
+  height: 100px;
+  
+  .helix {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    
+    span {
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(180deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      border-radius: 4px;
+      animation: dna-spin 1.2s ease-in-out infinite;
+      
+      &:nth-child(odd) { animation-name: dna-odd; }
+      &:nth-child(even) { animation-name: dna-even; }
+      
+      &:nth-child(1), &:nth-child(5) { animation-delay: 0s; }
+      &:nth-child(2), &:nth-child(6) { animation-delay: 0.15s; }
+      &:nth-child(3), &:nth-child(7) { animation-delay: 0.3s; }
+      &:nth-child(4), &:nth-child(8) { animation-delay: 0.45s; }
+    }
+  }
+}
+
+@keyframes dna-odd {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-10px) scaleY(0.7); }
+}
+
+@keyframes dna-even {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(10px) scaleY(0.7); }
+}
+
+// 9. CCTV Camera
+.cctv-camera {
+  width: 80px;
+  height: 60px;
+  position: relative;
+  
+  .camera {
+    width: 60px;
+    height: 40px;
+    background: linear-gradient(135deg, #2d3436, #636e72);
+    border-radius: 8px;
+    position: relative;
+    margin: 0 auto;
+    
+    .lens {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #74b9ff, #0984e3);
+      border-radius: 50%;
+      border: 3px solid #2d3436;
+      animation: lens-pulse 1s infinite;
+    }
+    
+    .recording {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      background: #ff6b6b;
+      border-radius: 50%;
+      animation: rec-blink 1s infinite;
+    }
+  }
+  
+  .scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.1) 3px,
+      rgba(0, 0, 0, 0.1) 6px
+    );
+    animation: scanline-move 0.5s linear infinite;
+  }
+}
+
+@keyframes lens-pulse {
+  0%, 100% { box-shadow: 0 0 10px #74b9ff; }
+  50% { box-shadow: 0 0 20px #74b9ff; }
+}
+
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(6px); }
+}
+
+// 10. Timeline
+.timeline-loader {
+  width: 100px;
+  height: 50px;
+  position: relative;
+  
+  .line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    
+    span {
+      width: 12px;
+      height: 12px;
+      background: #6366f1;
+      border-radius: 50%;
+      margin-top: -4px;
+      animation: timeline-dot 1.5s infinite;
+      
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: 0.3s; }
+      &:nth-child(3) { animation-delay: 0.6s; }
+      &:nth-child(4) { animation-delay: 0.9s; }
+    }
+  }
+  
+  .marker {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    animation: marker-move 1.5s linear infinite;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+  }
+}
+
+@keyframes timeline-dot {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+@keyframes marker-move {
+  0% { left: 0; }
+  100% { left: calc(100% - 20px); }
+}
+
+// 11. Interrogation
+.interrogation-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  .dots {
+    display: flex;
+    gap: 8px;
+    
+    span {
+      width: 12px;
+      height: 12px;
+      background: #48dbfb;
+      border-radius: 50%;
+      animation: question-bounce 0.6s infinite;
+      
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.4s; }
+    }
+  }
+  
+  .speech-bubble {
+    width: 60px;
+    height: 30px;
+    background: rgba(72, 219, 251, 0.2);
+    border: 2px solid #48dbfb;
+    border-radius: 15px;
+    margin-top: 10px;
+    animation: bubble-pulse 1s infinite;
+  }
+}
+
+@keyframes question-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bubble-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+// 12. Crime Scene Tape
+.crime-scene-tape {
+  width: 120px;
+  height: 50px;
+  position: relative;
+  
+  .tape {
+    width: 100%;
+    height: 30px;
+    background: repeating-linear-gradient(
+      90deg,
+      #feca57,
+      #feca57 20px,
+      #2d3436 20px,
+      #2d3436 40px
+    );
+    animation: tape-shake 0.3s infinite;
+    
+    span {
+      position: absolute;
+      font-size: 8px;
+      font-weight: bold;
+      color: #2d3436;
+      
+      &:first-child {
+        top: 3px;
+        left: 25px;
+      }
+      &:last-child {
+        bottom: 3px;
+        left: 25px;
+      }
+    }
+  }
+}
+
+@keyframes tape-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+// ============ DEMO SECTION ============
+.demo-section {
+  max-width: 600px;
+  margin: 3rem auto 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  
+  h2 {
+    font-size: 1.5rem;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+  }
+}
+
+.demo-box {
+  background: rgba(30, 30, 45, 0.8);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fullscreen-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 20, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.demo-btn {
+  margin-top: 1.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .spinners-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}

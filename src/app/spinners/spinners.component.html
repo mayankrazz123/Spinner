@@ -1,0 +1,132 @@
+<div class="spinners-container">
+  <div class="header-section">
+    <h1>✨ Angular Material Loading Spinners ✨</h1>
+    <p>Beautiful, modern spinners for your application</p>
+  </div>
+
+  <div class="spinner-grid">
+    <!-- Spinner 1: Classic Rotating -->
+    <div class="spinner-card" [class.active]="activeSpinner === 1" (click)="selectSpinner(1)">
+      <div class="spinner-preview">
+        <mat-spinner [diameter]="80" color="primary" class="spinner-rotate"></mat-spinner>
+      </div>
+      <div class="spinner-info">
+        <h3>Classic Rotating</h3>
+        <p>Traditional spinning loader</p>
+      </div>
+    </div>
+
+    <!-- Spinner 2: Pulsing Dots -->
+    <div class="spinner-card" [class.active]="activeSpinner === 2" (click)="selectSpinner(2)">
+      <div class="spinner-preview">
+        <div class="pulse-container">
+          <mat-spinner [diameter]="60" class="spinner-pulse"></mat-spinner>
+        </div>
+      </div>
+      <div class="spinner-info">
+        <h3>Pulsing Dots</h3>
+        <p>Elegant pulsing effect</p>
+      </div>
+    </div>
+
+    <!-- Spinner 3: Bouncing Circle -->
+    <div class="spinner-card" [class.active]="activeSpinner === 3" (click)="selectSpinner(3)">
+      <div class="spinner-preview">
+        <mat-spinner [diameter]="70" class="spinner-bounce"></mat-spinner>
+      </div>
+      <div class="spinner-info">
+        <h3>Bouncing Circle</h3>
+        <p>Playful bouncing animation</p>
+      </div>
+    </div>
+
+    <!-- Spinner 4: Fade In -->
+    <div class="spinner-card" [class.active]="activeSpinner === 4" (click)="selectSpinner(4)">
+      <div class="spinner-preview">
+        <mat-spinner [diameter]="80" class="spinner-fade"></mat-spinner>
+      </div>
+      <div class="spinner-info">
+        <h3>Fade In</h3>
+        <p>Smooth fade animation</p>
+      </div>
+    </div>
+
+    <!-- Spinner 5: Dual Rings -->
+    <div class="spinner-card" [class.active]="activeSpinner === 5" (click)="selectSpinner(5)">
+      <div class="spinner-preview">
+        <div class="dual-ring">
+          <mat-spinner [diameter]="85" class="ring-outer"></mat-spinner>
+          <mat-spinner [diameter]="55" class="ring-inner"></mat-spinner>
+        </div>
+      </div>
+      <div class="spinner-info">
+        <h3>Dual Rings</h3>
+        <p>Concentric rotating rings</p>
+      </div>
+    </div>
+
+    <!-- Spinner 6: Scale Up -->
+    <div class="spinner-card" [class.active]="activeSpinner === 6" (click)="selectSpinner(6)">
+      <div class="spinner-preview">
+        <mat-spinner [diameter]="60" class="spinner-scale"></mat-spinner>
+      </div>
+      <div class="spinner-info">
+        <h3>Scale Up</h3>
+        <p>Dynamic scaling effect</p>
+      </div>
+    </div>
+
+    <!-- Spinner 7: Rainbow Colors -->
+    <div class="spinner-card" [class.active]="activeSpinner === 7" (click)="selectSpinner(7)">
+      <div class="spinner-preview">
+        <mat-spinner [diameter]="80" class="spinner-rainbow"></mat-spinner>
+      </div>
+      <div class="spinner-info">
+        <h3>Rainbow Colors</h3>
+        <p>Colorful gradient spinner</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Demo -->
+  <div class="demo-section" *ngIf="activeSpinner">
+    <h2>Full Screen Demo</h2>
+    <div class="demo-container">
+      <div class="spinner-wrapper" *ngIf="showDemoSpinner">
+        
+        <!-- Classic Rotating -->
+        <mat-spinner *ngIf="activeSpinner === 1" [diameter]="96" color="primary" class="spinner-rotate"></mat-spinner>
+        
+        <!-- Pulsing -->
+        <div *ngIf="activeSpinner === 2" class="pulse-container-full">
+          <mat-spinner [diameter]="80" class="spinner-pulse-full"></mat-spinner>
+        </div>
+        
+        <!-- Bouncing -->
+        <mat-spinner *ngIf="activeSpinner === 3" [diameter]="90" class="spinner-bounce-full"></mat-spinner>
+        
+        <!-- Fade -->
+        <mat-spinner *ngIf="activeSpinner === 4" [diameter]="96" class="spinner-fade-full"></mat-spinner>
+        
+        <!-- Dual Ring -->
+        <div *ngIf="activeSpinner === 5" class="dual-ring-full">
+          <mat-spinner [diameter]="100" class="ring-outer-full"></mat-spinner>
+          <mat-spinner [diameter]="70" class="ring-inner-full"></mat-spinner>
+        </div>
+        
+        <!-- Scale -->
+        <mat-spinner *ngIf="activeSpinner === 6" [diameter]="80" class="spinner-scale-full"></mat-spinner>
+        
+        <!-- Rainbow -->
+        <mat-spinner *ngIf="activeSpinner === 7" [diameter]="96" class="spinner-rainbow-full"></mat-spinner>
+        
+      </div>
+      
+      <div class="demo-controls">
+        <button mat-raised-button color="primary" (click)="toggleDemoSpinner()">
+          {{ showDemoSpinner ? 'Hide Spinner' : 'Show Spinner' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

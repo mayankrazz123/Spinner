@@ -1,0 +1,84 @@
+// Caterpillar Spinner Styles
+.caterpillar-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  h2 {
+    color: #fff;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+  }
+}
+
+.caterpillar-spinner {
+  display: flex;
+  gap: 10px;
+  height: 50px;
+  align-items: flex-end;
+
+  span {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #1dd1a1, #10b981);
+    border-radius: 50%;
+    animation: caterpillar 0.6s ease-in-out infinite;
+
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.1s; }
+    &:nth-child(3) { animation-delay: 0.2s; }
+    &:nth-child(4) { animation-delay: 0.3s; }
+    &:nth-child(5) { animation-delay: 0.4s; }
+  }
+
+  &.caterpillar-spinner-large {
+    span {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+@keyframes caterpillar {
+  0%, 100% { 
+    transform: translateY(0) scale(1); 
+  }
+  50% { 
+    transform: translateY(-25px) scale(1.2); 
+  }
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.toggle-btn {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+  }
+}

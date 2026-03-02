@@ -1,0 +1,27 @@
+<!-- Caterpillar Spinner -->
+<div class="caterpillar-container">
+  <h2>Caterpillar Spinner</h2>
+  
+  <div class="caterpillar-spinner">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Full Screen Overlay -->
+  <div class="spinner-overlay" *ngIf="showSpinner">
+    <div class="caterpillar-spinner caterpillar-spinner-large">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <button class="toggle-btn" (click)="toggleSpinner()">
+    {{ showSpinner ? 'Hide Spinner' : 'Show Full Screen' }}
+  </button>
+</div>

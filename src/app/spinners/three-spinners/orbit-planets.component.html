@@ -1,0 +1,25 @@
+<!-- Orbit Planets Spinner -->
+<div class="orbit-spinner-container">
+  <h2>Orbit Planets Spinner</h2>
+  
+  <div class="orbit-spinner">
+    <div class="sun"></div>
+    <div class="orbit orbit1"><div class="planet"></div></div>
+    <div class="orbit orbit2"><div class="planet"></div></div>
+    <div class="orbit orbit3"><div class="planet"></div></div>
+  </div>
+
+  <!-- Full Screen Overlay -->
+  <div class="spinner-overlay" *ngIf="showSpinner">
+    <div class="orbit-spinner orbit-spinner-large">
+      <div class="sun"></div>
+      <div class="orbit orbit1"><div class="planet"></div></div>
+      <div class="orbit orbit2"><div class="planet"></div></div>
+      <div class="orbit orbit3"><div class="planet"></div></div>
+    </div>
+  </div>
+
+  <button class="toggle-btn" (click)="toggleSpinner()">
+    {{ showSpinner ? 'Hide Spinner' : 'Show Full Screen' }}
+  </button>
+</div>

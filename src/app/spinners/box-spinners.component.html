@@ -1,0 +1,231 @@
+<div class="spinners-container">
+  <div class="header">
+    <h1>🎯 Premium Box Loading Spinners</h1>
+    <p>Professional, modern spinners for your Angular application</p>
+  </div>
+
+  <div class="spinners-grid">
+    <!-- 1. Pulse Grid -->
+    <div class="spinner-box" [class.active]="activeSpinner === 1" (click)="selectSpinner(1)">
+      <div class="loader-pulse-grid">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Pulse Grid</h3>
+        <p>Modern pulse grid loader</p>
+      </div>
+    </div>
+
+    <!-- 2. Bouncing Dots -->
+    <div class="spinner-box" [class.active]="activeSpinner === 2" (click)="selectSpinner(2)">
+      <div class="loader-bouncing-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Bouncing Dots</h3>
+        <p>Bouncing dots animation</p>
+      </div>
+    </div>
+
+    <!-- 3. Folding Cube -->
+    <div class="spinner-box" [class.active]="activeSpinner === 3" (click)="selectSpinner(3)">
+      <div class="loader-folding-cube">
+        <div class="cube1"></div>
+        <div class="cube2"></div>
+        <div class="cube4"></div>
+        <div class="cube3"></div>
+      </div>
+      <div class="box-info">
+        <h3>Folding Cube</h3>
+        <p>3D folding cube effect</p>
+      </div>
+    </div>
+
+    <!-- 4. DNA Helix -->
+    <div class="spinner-box" [class.active]="activeSpinner === 4" (click)="selectSpinner(4)">
+      <div class="loader-dna">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>DNA Helix</h3>
+        <p>DNA strand animation</p>
+      </div>
+    </div>
+
+    <!-- 5. Circle Stack -->
+    <div class="spinner-box" [class.active]="activeSpinner === 5" (click)="selectSpinner(5)">
+      <div class="loader-circle-stack">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Circle Stack</h3>
+        <p>Stacked circles loader</p>
+      </div>
+    </div>
+
+    <!-- 6. Wave Lines -->
+    <div class="spinner-box" [class.active]="activeSpinner === 6" (click)="selectSpinner(6)">
+      <div class="loader-wave">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Wave Lines</h3>
+        <p>Waveform bars loader</p>
+      </div>
+    </div>
+
+    <!-- 7. Orbit Planets -->
+    <div class="spinner-box" [class.active]="activeSpinner === 7" (click)="selectSpinner(7)">
+      <div class="loader-orbit">
+        <div class="sun"></div>
+        <div class="orbit orbit1"><div class="planet"></div></div>
+        <div class="orbit orbit2"><div class="planet"></div></div>
+        <div class="orbit orbit3"><div class="planet"></div></div>
+      </div>
+      <div class="box-info">
+        <h3>Orbit Planets</h3>
+        <p>Planetary orbit system</p>
+      </div>
+    </div>
+
+    <!-- 8. Heartbeat -->
+    <div class="spinner-box" [class.active]="activeSpinner === 8" (click)="selectSpinner(8)">
+      <div class="loader-heartbeat">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Heartbeat</h3>
+        <p>Heartbeat pulse effect</p>
+      </div>
+    </div>
+
+    <!-- 9. Infinity Loop -->
+    <div class="spinner-box" [class.active]="activeSpinner === 9" (click)="selectSpinner(9)">
+      <div class="loader-infinity">
+        <span></span>
+      </div>
+      <div class="box-info">
+        <h3>Infinity Loop</h3>
+        <p>Endless rotating loop</p>
+      </div>
+    </div>
+
+    <!-- 10. Clock Tick -->
+    <div class="spinner-box" [class.active]="activeSpinner === 10" (click)="selectSpinner(10)">
+      <div class="loader-clock">
+        <div class="hand"></div>
+      </div>
+      <div class="box-info">
+        <h3>Clock Tick</h3>
+        <p>Clock ticking animation</p>
+      </div>
+    </div>
+
+    <!-- 11. Caterpillar -->
+    <div class="spinner-box" [class.active]="activeSpinner === 11" (click)="selectSpinner(11)">
+      <div class="loader-caterpillar">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Caterpillar</h3>
+        <p>Crawling caterpillar dots</p>
+      </div>
+    </div>
+
+    <!-- 12. Snake Progress -->
+    <div class="spinner-box" [class.active]="activeSpinner === 12" (click)="selectSpinner(12)">
+      <div class="loader-snake">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="box-info">
+        <h3>Snake Progress</h3>
+        <p>Snake-like progress trail</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Demo Section -->
+  <div class="demo-section">
+    <h2>🚀 Full Screen Demo</h2>
+    <div class="demo-wrapper">
+      <div class="fullscreen-overlay" *ngIf="showFullScreen">
+        
+        <!-- 1. Pulse Grid Full -->
+        <div class="loader-pulse-grid" *ngIf="activeSpinner === 1">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- 2. Bouncing Dots Full -->
+        <div class="loader-bouncing-dots" *ngIf="activeSpinner === 2">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- 3. Folding Cube Full -->
+        <div class="loader-folding-cube" *ngIf="activeSpinner === 3">
+          <div class="cube1"></div>
+          <div class="cube2"></div>
+          <div class="cube4"></div>
+          <div class="cube3"></div>
+        </div>
+
+        <!-- 4. DNA Helix Full -->
+        <div class="loader-dna" *ngIf="activeSpinner === 4">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- 5. Circle Stack Full -->
+        <div class="loader-circle-stack" *ngIf="activeSpinner === 5">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- 6. Wave Lines Full -->
+        <div class="loader-wave" *ngIf="activeSpinner === 6">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- 7. Orbit Planets Full -->
+        <div class="loader-orbit" *ngIf="activeSpinner === 7">
+          <div class="sun"></div>
+          <div class="orbit orbit1"><div class="planet"></div></div>
+          <div class="orbit orbit2"><div class="planet"></div></div>
+          <div class="orbit orbit3"><div class="planet"></div></div>
+        </div>
+
+        <!-- 8. Heartbeat Full -->
+        <div class="loader-heartbeat" *ngIf="activeSpinner === 8">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- 9. Infinity Loop Full -->
+        <div class="loader-infinity" *ngIf="activeSpinner === 9">
+          <span></span>
+        </div>
+
+        <!-- 10. Clock Tick Full -->
+        <div class="loader-clock" *ngIf="activeSpinner === 10">
+          <div class="hand"></div>
+        </div>
+
+        <!-- 11. Caterpillar Full -->
+        <div class="loader-caterpillar" *ngIf="activeSpinner === 11">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- 12. Snake Progress Full -->
+        <div class="loader-snake" *ngIf="activeSpinner === 12">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+      </div>
+      <button class="demo-button" (click)="toggleFullScreen()">
+        {{ showFullScreen ? '⏳ Loading...' : '▶ Show Full Screen Demo' }}
+      </button>
+    </div>
+  </div>
+</div>

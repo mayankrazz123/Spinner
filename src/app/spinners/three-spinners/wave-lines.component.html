@@ -1,0 +1,27 @@
+<!-- Wave Lines Spinner -->
+<div class="wave-spinner-container">
+  <h2>Wave Lines Spinner</h2>
+  
+  <div class="wave-spinner">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Full Screen Overlay -->
+  <div class="spinner-overlay" *ngIf="showSpinner">
+    <div class="wave-spinner wave-spinner-large">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <button class="toggle-btn" (click)="toggleSpinner()">
+    {{ showSpinner ? 'Hide Spinner' : 'Show Full Screen' }}
+  </button>
+</div>
